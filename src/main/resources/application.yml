@@ -10,7 +10,7 @@ spring:
     client:
       factory: jdk
   datasource:
-    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/rag_assistant?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8}
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/rag_assistant?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8}
     username: ${MYSQL_USERNAME:rag_user}
     password: ${MYSQL_PASSWORD:rag_pass_123}
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -85,7 +85,7 @@ app:
     default-top-k: 5
     max-top-k: 8
     history-turns: 6
-    first-token-timeout-ms: 2500
+    first-token-timeout-ms: ${CHAT_FIRST_TOKEN_TIMEOUT_MS:2500}
     sse-timeout-ms: 60000
     cache-ttl-seconds: 3600
   rate-limit:
