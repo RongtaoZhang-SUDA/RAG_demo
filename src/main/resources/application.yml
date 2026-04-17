@@ -1,0 +1,98 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: rag-knowledge-assistant
+  http:
+    client:
+      factory: jdk
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/rag_assistant?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8}
+    username: ${MYSQL_USERNAME:rag_user}
+    password: ${MYSQL_PASSWORD:rag_pass_123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+    default-property-inclusion: non_null
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      username: ${REDIS_USERNAME:}
+      password: ${REDIS_PASSWORD:}
+      timeout: 3s
+  ai:
+    openai:
+      api-key: ${LLM_API_KEY:}
+      base-url: ${LLM_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: ${LLM_CHAT_MODEL:gpt-4o-mini}
+          temperature: 0.2
+      embedding:
+        options:
+          model: ${LLM_EMBEDDING_MODEL:text-embedding-3-small}
+    vectorstore:
+      redis:
+        initialize-schema: false
+        index-name: rag-kb-index
+        prefix: "rag:kbs:"
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    root: INFO
+    com.suda.ragassistant: INFO
+    org.springframework.ai: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{requestId}] %logger - %msg%n"
+
+app:
+  storage:
+    upload-dir: uploads
+    chunk-size: 500
+    chunk-overlap: 100
+    allowed-extensions:
+      - pdf
+      - docx
+      - md
+      - txt
+  chat:
+    default-top-k: 5
+    max-top-k: 8
+    history-turns: 6
+    first-token-timeout-ms: 2500
+    sse-timeout-ms: 60000
+    cache-ttl-seconds: 3600
+  rate-limit:
+    enabled: true
+    window-seconds: 60
+    degrade-threshold: 8
+    block-threshold: 16
+  embedding:
+    provider: ${EMBEDDING_PROVIDER:openai-compatible}
+    local-dimensions: ${EMBEDDING_DIMENSIONS:256}

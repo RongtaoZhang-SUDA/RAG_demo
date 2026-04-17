@@ -1,0 +1,41 @@
+# Local secrets and machine-specific config
+*.local.ps1
+.env
+.env.local
+application-local.yml
+
+# Build outputs
+target/
+logs/
+uploads/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+target/
+build/
+out/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+*.zip
+*.7z
+*.tar
+*.gz
+*.bin
+*.pt
+*.onnx
+*.csv
+*.xlsx
